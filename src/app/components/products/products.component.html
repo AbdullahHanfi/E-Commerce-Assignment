@@ -1,0 +1,133 @@
+<div class="container mt-4">
+  <h2>Products</h2>
+  <button
+    class="btn btn-success mb-3"
+    (click)="showCreateForm = !showCreateForm"
+  >
+    Add Product
+  </button>
+
+  <!-- Create Product Form -->
+  <div *ngIf="showCreateForm" class="card mb-4">
+    <div class="card-body">
+      <h5>Create Product</h5>
+      <form #productForm="ngForm" (ngSubmit)="createProduct()">
+        <div class="row">
+          <div class="col-md-6 mb-2">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Product Code"
+              [(ngModel)]="newProduct.productCode"
+              name="productCode"
+              required
+            />
+          </div>
+          <div class="col-md-6 mb-2">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Name"
+              [(ngModel)]="newProduct.name"
+              name="name"
+              required
+            />
+          </div>
+          <div class="col-md-6 mb-2">
+            <input
+              type="file"
+              class="form-control"
+              (change)="onFileChange($event)"
+              required
+            />
+          </div>
+          <div class="col-md-6 mb-2">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Price"
+              [(ngModel)]="newProduct.price"
+              name="price"
+              required
+            />
+          </div>
+          <div class="col-md-6 mb-2">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Quantity"
+              [(ngModel)]="newProduct.quantity"
+              name="quantity"
+              required
+            />
+          </div>
+          <div class="col-md-6 mb-2">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Discount Rate"
+              [(ngModel)]="newProduct.discountRate"
+              name="discountRate"
+              required
+            />
+          </div>
+          <div class="col-md-6 mb-2">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Category"
+              [(ngModel)]="newProduct.category"
+              name="category"
+              required
+            />
+          </div>
+        </div>
+        <button
+          type="submit"
+          [disabled]="!productForm.valid"
+          class="btn btn-primary"
+        >
+          Create
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border"></div>
+  </div>
+
+  <div *ngIf="!loading" class="row">
+    <div class="col-md-4 mb-3" *ngFor="let product of products">
+      <div class="card">
+        <img
+          [src]="getFullImagePath(product)"
+          class="card-img-top"
+          style="height: 200px; object-fit: cover"
+        />
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text">
+            Code: {{ product.productCode }}<br />
+            Price: ${{ product.price }}<br />
+            Category: {{ product.category }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav *ngIf="!loading">
+    <ul class="pagination">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <a class="page-link" (click)="loadPage(currentPage - 1)">Previous</a>
+      </li>
+      <li class="page-item active">
+        <a class="page-link">Page {{ currentPage }}</a>
+      </li>
+      <li class="page-item" [class.disabled]="products.length < 10">
+        <a class="page-link" (click)="loadPage(currentPage + 1)">Next</a>
+      </li>
+    </ul>
+  </nav>
+</div>
